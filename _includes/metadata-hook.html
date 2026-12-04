@@ -1,4 +1,12 @@
 {%- comment -%}
+  The Ryoku type faces, parallel with the theme's own webfonts link. Loading
+  them here instead of the CSS `@import` they replaced means the browser
+  discovers the stylesheet in the markup rather than after the theme CSS has
+  already downloaded — one round trip less before first paint.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400&display=swap">
+
+{%- comment -%}
   jekyll-seo-tag emits `og:image:alt` and `twitter:image:alt` only when the page
   declares `image.alt`. Every page that falls back to `site.social_preview_image`
   therefore publishes an image with no alternative text. Fill the gap here rather

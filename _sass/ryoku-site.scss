@@ -98,6 +98,26 @@ html[data-mode='light'] {
   background: var(--ry-paper);
 }
 
+/* The canvas is dark before the first byte of paint, not after: without this
+   the UA paints its white default behind every navigation and the scrollbars
+   stay light even though the paper never is. */
+html[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+/* Chirpy gives every image `transition: all` beside `height: auto`: when the
+   file arrives the rendered height resolves from nothing and the box resize
+   animates — every image on every navigation visibly morphs for a third of a
+   second. Scope the transition to the three properties an effect is allowed
+   to move: transform (the card zoom), filter (the lqip unblur) and opacity.
+   Width, height and position snap to their final state instead of animating. */
+img {
+  transition:
+    transform 0.35s ease-in-out,
+    filter 0.35s ease-in-out,
+    opacity 0.35s ease-in-out;
+}
+
 body {
   background: var(--ry-paper);
   color: var(--ry-ink-dim);
